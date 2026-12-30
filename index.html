@@ -3,207 +3,432 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b46">
-<title>AAMUSH PATHWAYS | Command Centre</title>
+<meta name="theme-color" content="#101c32">
+<title>AAMUSH PATHWAYS | Adolescent Transformation & Development</title>
 <style>
-:root{--navy:#102b46;--navy2:#173d5c;--gold:#d2ad62;--gold2:#f0d99f;--ink:#1d3042;--muted:#718096;--paper:#f3f6f9;--white:#fff;--line:#e3e9ef;--green:#287c68;--red:#b84b55;--blue:#3978a8;--shadow:0 12px 32px rgba(16,43,70,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-.shell{min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:278px;background:linear-gradient(180deg,#102b46,#0b2035);color:#fff;z-index:20;display:flex;flex-direction:column;box-shadow:8px 0 28px rgba(10,31,50,.12)}
-.brand{padding:23px 20px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
-.brandline{display:flex;align-items:center;gap:12px}.brandmark{width:45px;height:45px;border-radius:14px;background:linear-gradient(145deg,#f1d99f,#bd9141);display:grid;place-items:center;color:#102b46;font-size:25px;font-weight:900;box-shadow:0 6px 16px #0003}
-.brandname{font-weight:900;letter-spacing:2px;font-size:18px;color:#f2d99c}.brandname span{display:block;color:#fff;font-size:12px;letter-spacing:4px}
-.brandtag{margin:13px 0 0;color:#c4d0dc;font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
-.nav{padding:12px 11px 22px;overflow:auto;flex:1}.nav-label{padding:12px 11px 6px;color:#91a6b9;font-size:9px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase}
-.nav-btn{border:0;background:transparent;color:#d7e1ea;width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;margin:2px 0;border-radius:10px;font-size:12px;font-weight:650;transition:.18s}
-.nav-btn:hover{background:#ffffff14;color:#fff;transform:translateX(2px)}
-.nav-btn.active{background:linear-gradient(100deg,#d6b56e,#efd99f);color:#142d43;box-shadow:0 5px 15px #0002}
-.nav-icon{width:20px;text-align:center;font-size:16px}.nav-footer{padding:13px 18px;border-top:1px solid #ffffff18;color:#aebdca;font-size:10px}
-.main{margin-left:278px;min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:10}
-.top-left{display:flex;align-items:center;gap:14px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:800;text-transform:uppercase}.top-title{font-size:16px;font-weight:800;color:var(--navy)}
-.top-actions{display:flex;gap:9px;align-items:center}.pill{padding:7px 11px;border-radius:30px;background:#f2f5f8;color:#536579;font-size:11px;font-weight:700}
-.content{padding:27px 30px 45px;max-width:1600px;margin:auto}.welcome{background:linear-gradient(110deg,#102b46,#1c4969);color:#fff;padding:25px 28px;border-radius:18px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.welcome:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff22;border-radius:50%;right:6%;top:-145px;box-shadow:0 0 0 30px #ffffff09,0 0 0 65px #ffffff07}
-.welcome h1{font-size:24px;margin:5px 0 7px;position:relative;z-index:1}.welcome p{margin:0;color:#d4e0e9;max-width:720px;position:relative;z-index:1}.welcome .goldline{color:#f1d99f;font-size:10px;font-weight:800;letter-spacing:1.8px}
-.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:25px 0 14px}.section-head h2{margin:0;font-size:18px;color:var(--navy)}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 4px 15px rgba(20,48,72,.035);min-width:0}
-.metric{display:flex;justify-content:space-between;align-items:flex-start}.metric .ico{width:38px;height:38px;border-radius:12px;background:#f5eddb;color:#8b692a;display:grid;place-items:center;font-size:18px}.metric strong{display:block;font-size:25px;color:var(--navy);margin-top:10px}.metric span{font-size:11px;color:var(--muted)}
-.card h3{margin:0 0 9px;color:var(--navy);font-size:14px}.muted{color:var(--muted)}.small{font-size:11px}.btn{border:0;border-radius:9px;padding:9px 13px;background:var(--navy);color:#fff;font-weight:750;font-size:11px;display:inline-flex;align-items:center;gap:7px}.btn:hover{filter:brightness(1.12)}.btn.gold{background:var(--gold);color:#172d42}.btn.light{background:#edf2f6;color:var(--navy)}.btn.danger{background:#f9e9eb;color:#9b3640}.btnline{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.module-card{border:1px solid var(--line);background:#fff;border-radius:13px;padding:15px;text-align:left;display:flex;gap:12px;align-items:flex-start;transition:.18s;color:var(--ink)}.module-card:hover{border-color:#c7a45e;box-shadow:var(--shadow);transform:translateY(-2px)}.module-card .mi{width:36px;height:36px;border-radius:11px;background:#f6f0e3;color:#8a692d;display:grid;place-items:center;font-size:17px;flex:none}.module-card b{display:block;font-size:12px;color:var(--navy)}.module-card small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:15px}.panel h3{margin:0 0 13px;color:var(--navy);font-size:14px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#506176}.field input,.field select,.field textarea{width:100%;border:1px solid #dce4eb;border-radius:9px;padding:10px 11px;background:#fbfcfd;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#c4a15b;box-shadow:0 0 0 3px #d2ad6225}.field textarea{min-height:90px;resize:vertical}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#65778a;font-size:10px;text-transform:uppercase;letter-spacing:.6px;background:#f8fafb}
-.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf4f1;color:#28745f;font-size:10px;font-weight:800}.tag.gold{background:#f8f1e3;color:#8a6829}.tag.red{background:#faecee;color:#a33c48}
-.day-card{border-left:4px solid var(--gold);background:#fff;border-radius:12px;padding:16px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.day-card h3{margin:0;color:var(--navy);font-size:14px}.day-card p{margin:5px 0 10px;color:var(--muted);font-size:11px}
-.checklist{display:grid;gap:9px}.checkrow{display:flex;align-items:flex-start;gap:9px;padding:9px;border-radius:9px;background:#f7f9fb;font-size:12px}.checkrow input{accent-color:var(--green);margin-top:2px}
-.progress{height:8px;background:#edf1f4;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#b68c43,#e4c77f);border-radius:20px}
-.notice{border-left:4px solid #d0a653;background:#fbf6e9;padding:12px 14px;border-radius:8px;color:#6e5728;font-size:11px;margin:12px 0}
-.empty{padding:28px;text-align:center;color:var(--muted);background:#f8fafb;border-radius:12px}
-.hidden{display:none!important}.mobile-menu{display:none}.brand-watermark{position:fixed;right:18px;bottom:10px;color:#102b4610;font-size:10px;font-weight:900;letter-spacing:2px;pointer-events:none}
-.toast{position:fixed;right:20px;bottom:20px;background:#173d5c;color:white;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);z-index:50;font-size:12px}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.sidebar{width:260px;transform:translateX(-100%);transition:transform .22s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:inline-flex}.topbar{padding:0 15px;height:64px}.content{padding:17px 14px 35px}.grid,.grid.two,.grid.three,.module-grid{grid-template-columns:1fr}.welcome{padding:21px}.welcome h1{font-size:20px}.top-actions .pill{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head{align-items:flex-start;flex-direction:column}.brand-watermark{display:none}}
+:root{
+  --navy:#101c32;--navy2:#172943;--navy3:#203955;--gold:#c5a15a;--gold2:#e2c783;
+  --ink:#182437;--muted:#68778b;--paper:#f4f6f9;--white:#fff;--line:#e2e7ee;
+  --green:#247b60;--green-bg:#e8f4ef;--amber:#a66a18;--amber-bg:#fff4df;
+  --red:#a63d48;--red-bg:#faeaec;--blue:#315f9b;--blue-bg:#eaf1fa;
+  --shadow:0 8px 26px rgba(17,32,54,.07);--radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app-shell{min-height:100vh}
+.sidebar{
+ position:fixed;inset:0 auto 0 0;width:272px;background:var(--navy);color:#eaf0f7;
+ display:flex;flex-direction:column;z-index:30;border-right:1px solid rgba(255,255,255,.08);
+}
+.brand{padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand-mark{display:flex;align-items:center;gap:11px}
+.brand-symbol{width:39px;height:39px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold2);font-weight:800;font-size:19px}
+.brand-name{font-weight:850;letter-spacing:.13em;font-size:17px}
+.brand-sub{font-size:10px;color:#b7c3d2;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.nav-scroll{overflow:auto;padding:12px 11px 16px;flex:1;scrollbar-width:thin;scrollbar-color:#3b506b transparent}
+.nav-group{margin:8px 0 13px}
+.nav-label{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:#8293a9;padding:7px 10px;font-weight:800}
+.nav-item{width:100%;border:0;background:transparent;color:#c8d2df;text-align:left;display:flex;align-items:center;gap:12px;padding:10px 11px;border-radius:10px;margin:2px 0;min-height:42px;transition:.15s}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-item.active{background:linear-gradient(90deg,rgba(197,161,90,.24),rgba(197,161,90,.08));color:#fff;box-shadow:inset 3px 0 var(--gold)}
+.nav-icon{width:20px;text-align:center;font-size:16px;color:var(--gold2);flex:0 0 20px}
+.nav-text{font-size:12px;font-weight:600}
+.sidebar-foot{padding:13px 18px;border-top:1px solid rgba(255,255,255,.1);font-size:10px;color:#aebacc;line-height:1.7}
+.sidebar-foot strong{color:var(--gold2);letter-spacing:.08em}
+.main{margin-left:272px;min-height:100vh;min-width:0}
+.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:20}
+.breadcrumb{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.top-right{display:flex;align-items:center;gap:12px}
+.status-pill{background:var(--green-bg);color:var(--green);padding:6px 10px;border-radius:30px;font-size:10px;font-weight:800}
+.avatar{width:32px;height:32px;border-radius:50%;background:#e9dfc9;color:#6c5426;display:grid;place-items:center;font-weight:800}
+.content{max-width:1500px;margin:auto;padding:26px 30px 55px}
+.hero{background:linear-gradient(115deg,#14243d,#213c59);border-radius:20px;padding:27px 30px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(226,199,131,.2);border-radius:50%;right:-70px;top:-130px;box-shadow:0 0 0 28px rgba(226,199,131,.035),0 0 0 58px rgba(226,199,131,.025)}
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+.hero h1{font-size:clamp(25px,3vw,36px);line-height:1.15;margin:8px 0 9px;letter-spacing:-.03em}
+.hero p{max-width:720px;color:#d5deea;margin:0;font-size:13px}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.hero-meta span{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);border-radius:30px;padding:6px 10px;font-size:10px;color:#edf2f8}
+.workflow{margin:19px 0 23px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 17px;box-shadow:var(--shadow)}
+.workflow-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.workflow-head strong{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.workflow-head small{color:var(--muted);font-size:10px}
+.workflow-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.workflow-step{position:relative;background:#f5f7fa;border-radius:10px;padding:10px 9px;min-height:64px;border:1px solid transparent}
+.workflow-step.current{background:#fff8e9;border-color:#e5d1a5}
+.workflow-step .num{display:block;font-size:9px;color:var(--gold);font-weight:900;letter-spacing:.1em}
+.workflow-step b{display:block;font-size:10px;margin-top:3px}
+.workflow-step small{display:block;font-size:9px;color:var(--muted);margin-top:2px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.section-title h2{font-size:17px;margin:0;letter-spacing:-.02em}
+.section-title p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow);min-width:0}
+.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.metric{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.metric-label{font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.09em}
+.metric-value{font-size:28px;font-weight:850;letter-spacing:-.04em;margin-top:6px}
+.metric-note{font-size:10px;color:var(--muted);margin-top:2px}
+.metric-icon{width:37px;height:37px;border-radius:11px;background:#f4efe3;color:#92733a;display:grid;place-items:center;font-size:17px}
+.progress{height:8px;background:#edf0f4;border-radius:20px;overflow:hidden;margin:10px 0 5px}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:20px;width:0}
+.small{font-size:11px;color:var(--muted)}
+.muted{color:var(--muted)}
+.kicker{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.card h3{font-size:14px;margin:0 0 8px}
+.card p{margin:5px 0;color:var(--muted);font-size:12px}
+.list{display:grid;gap:9px}
+.list-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #eef1f5}
+.list-row:last-child{border:0;padding-bottom:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:5px;flex:0 0 8px}
+.list-row b{font-size:11px;display:block}.list-row small{font-size:10px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 12px;font-size:11px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn:hover{border-color:#b9c5d3;background:#f9fafc}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1d2634}
+.btn.danger{color:var(--red);border-color:#edcbd0;background:#fff8f8}
+.btn.small-btn{padding:6px 9px;font-size:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.notice{border-radius:11px;padding:12px 14px;font-size:11px;line-height:1.55;border:1px solid}
+.notice.info{background:var(--blue-bg);border-color:#d7e4f5;color:#294e7c}
+.notice.warn{background:var(--amber-bg);border-color:#f0dfbd;color:#79551f}
+.notice.danger{background:var(--red-bg);border-color:#efcdd1;color:#84333c}
+.notice.good{background:var(--green-bg);border-color:#d3e9df;color:#24634f}
+.field{display:grid;gap:5px;margin:11px 0}
+.field label{font-size:10px;font-weight:800;color:#4e5c70}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dce3eb;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none;font-size:12px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#b79859;box-shadow:0 0 0 3px rgba(197,161,90,.13)}
+.field textarea{min-height:86px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.check-row{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #edf0f4;font-size:11px}
+.check-row input{margin-top:2px;accent-color:var(--green)}
+.check-row small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.day-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}
+.day-card.active{border-color:#d9bd80;background:#fffdf8}
+.day-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.day-top b{font-size:12px}.day-card p{font-size:10px;color:var(--muted);margin:5px 0 9px}
+.tag{display:inline-block;border-radius:30px;padding:4px 8px;font-size:9px;font-weight:800;background:#eef2f6;color:#5c6878}
+.tag.green{background:var(--green-bg);color:var(--green)}.tag.amber{background:var(--amber-bg);color:var(--amber)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:520px}
+th{text-align:left;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.08em;background:#f7f8fa}
+th,td{padding:10px;border-bottom:1px solid #edf0f4;vertical-align:top}
+td strong{font-size:11px}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:11px}
+.module-head{margin-bottom:17px}
+.module-head .eyebrow{color:#9b7b3d}
+.module-head h1{font-size:25px;margin:5px 0;letter-spacing:-.03em}
+.module-head p{margin:0;color:var(--muted);font-size:12px;max-width:800px}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.module-grid .wide{grid-column:1/-1}
+.inline-status{font-size:10px;color:var(--muted)}
+.footer-note{margin-top:28px;padding:15px 0;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mobile-brand{display:none}
+@media(max-width:1050px){
+ .sidebar{width:76px}.brand{padding:16px 10px}.brand-mark{justify-content:center}.brand-copy,.nav-label,.nav-text,.sidebar-foot{display:none}
+ .nav-scroll{padding:10px 8px}.nav-item{justify-content:center;padding:11px 5px}.nav-icon{font-size:18px}
+ .main{margin-left:76px}.topbar{padding:0 18px}.content{padding:20px 18px 45px}
+ .span-3{grid-column:span 6}
+}
+@media(max-width:650px){
+ .sidebar{width:64px}.main{margin-left:64px}.brand{padding:12px 6px}.brand-symbol{width:36px;height:36px}
+ .nav-item{min-height:43px}.nav-icon{font-size:17px}
+ .topbar{height:55px;padding:0 12px}.breadcrumb{font-size:9px}.status-pill{display:none}
+ .content{padding:13px 11px 35px}.hero{padding:21px 18px;border-radius:15px}.hero h1{font-size:25px}
+ .workflow{padding:12px}.workflow-steps{grid-template-columns:repeat(5,minmax(92px,1fr));overflow-x:auto;padding-bottom:4px}
+ .workflow-step{min-height:67px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}
+ .module-grid,.form-grid{grid-template-columns:1fr}.module-grid .wide{grid-column:auto}
+ .section-title{align-items:flex-start;flex-direction:column}.metric-value{font-size:25px}
+}
+@media print{
+ .sidebar,.topbar,.actions,.btn{display:none!important}.main{margin:0}.content{padding:0;max-width:none}.card,.hero{box-shadow:none;break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" id="sidebar">
+<div class="app-shell">
+<aside class="sidebar" aria-label="Permanent programme navigation">
   <div class="brand">
-    <div class="brandline"><div class="brandmark">↗</div><div class="brandname">AAMUSH<span>PATHWAYS</span></div></div>
-    <div class="brandtag">Adolescent Transformation & Development</div>
+    <div class="brand-mark"><div class="brand-symbol">A</div><div class="brand-copy"><div class="brand-name">AAMUSH</div><div class="brand-sub">PATHWAYS</div></div></div>
   </div>
-  <nav class="nav" id="nav">
-    <div class="nav-label">Command</div>
-    <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span>Executive Dashboard</button>
-    <button class="nav-btn" data-page="profile"><span class="nav-icon">◉</span>Participant Profile</button>
-    <button class="nav-btn" data-page="programme"><span class="nav-icon">▦</span>Four-Day Programme</button>
-    <div class="nav-label">Counselling & Development</div>
-    <button class="nav-btn" data-page="counselling"><span class="nav-icon">◎</span>Counselling Centre</button>
-    <button class="nav-btn" data-page="wellbeing"><span class="nav-icon">♡</span>Emotional Wellbeing</button>
-    <button class="nav-btn" data-page="discovery"><span class="nav-icon">✧</span>Self-Discovery</button>
-    <button class="nav-btn" data-page="career"><span class="nav-icon">⌁</span>Dream & Career Pathways</button>
-    <button class="nav-btn" data-page="behaviour"><span class="nav-icon">◇</span>Behavioural Development</button>
-    <button class="nav-btn" data-page="relationships"><span class="nav-icon">♧</span>Peer & Social Relationships</button>
-    <div class="nav-label">Academic Renewal</div>
-    <button class="nav-btn" data-page="academic"><span class="nav-icon">▤</span>Academic Recovery</button>
-    <button class="nav-btn" data-page="study"><span class="nav-icon">◷</span>Study Timetable</button>
-    <div class="nav-label">Family & Progress</div>
-    <button class="nav-btn" data-page="parent"><span class="nav-icon">⌂</span>Parent Engagement</button>
-    <button class="nav-btn" data-page="plan"><span class="nav-icon">⚑</span>Personal Development Plan</button>
-    <button class="nav-btn" data-page="monitoring"><span class="nav-icon">◴</span>90-Day Monitoring</button>
-    <div class="nav-label">Administration</div>
-    <button class="nav-btn" data-page="reports"><span class="nav-icon">▥</span>Reports & Assessments</button>
-    <button class="nav-btn" data-page="resources"><span class="nav-icon">▧</span>Programme Resources</button>
-    <button class="nav-btn" data-page="safeguarding"><span class="nav-icon">⬡</span>Safeguarding & Referrals</button>
-    <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Settings & Administration</button>
+  <nav class="nav-scroll" id="navigation">
+    <div class="nav-group">
+      <div class="nav-label">Command</div>
+      <button class="nav-item active" data-page="dashboard" title="Executive Dashboard"><span class="nav-icon">⌂</span><span class="nav-text">Executive Dashboard</span></button>
+      <button class="nav-item" data-page="participant" title="Participant Profile"><span class="nav-icon">◉</span><span class="nav-text">Participant Profile</span></button>
+      <button class="nav-item" data-page="workflow" title="Programme Workflow"><span class="nav-icon">▦</span><span class="nav-text">Programme Workflow</span></button>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Counselling & Development</div>
+      <button class="nav-item" data-page="fourday"><span class="nav-icon">▤</span><span class="nav-text">Five-Day Programme</span></button>
+      <button class="nav-item" data-page="counselling"><span class="nav-icon">◎</span><span class="nav-text">Counselling Centre</span></button>
+      <button class="nav-item" data-page="wellbeing"><span class="nav-icon">♡</span><span class="nav-text">Emotional Wellbeing</span></button>
+      <button class="nav-item" data-page="discovery"><span class="nav-icon">✧</span><span class="nav-text">Self-Discovery Lab</span></button>
+      <button class="nav-item" data-page="peer"><span class="nav-icon">♧</span><span class="nav-text">Peer Influence & Social Environment</span></button>
+      <button class="nav-item" data-page="behaviour"><span class="nav-icon">◇</span><span class="nav-text">Behavioural Development</span></button>
+      <button class="nav-item" data-page="relationships"><span class="nav-icon">♡</span><span class="nav-text">Family & Social Relationships</span></button>
+      <button class="nav-item" data-page="career"><span class="nav-icon">⌁</span><span class="nav-text">Dream & Career Pathways</span></button>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Academic Renewal</div>
+      <button class="nav-item" data-page="academic"><span class="nav-icon">▤</span><span class="nav-text">Academic Reconstruction</span></button>
+      <button class="nav-item" data-page="timetable"><span class="nav-icon">◷</span><span class="nav-text">Study Timetable</span></button>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Family & Progress</div>
+      <button class="nav-item" data-page="family"><span class="nav-icon">⌂</span><span class="nav-text">Parent Engagement</span></button>
+      <button class="nav-item" data-page="plan"><span class="nav-icon">⚑</span><span class="nav-text">Personal Development Plan</span></button>
+      <button class="nav-item" data-page="journal"><span class="nav-icon">▧</span><span class="nav-text">Transformation Journal</span></button>
+      <button class="nav-item" data-page="evidence"><span class="nav-icon">◈</span><span class="nav-text">Development Evidence Tracker</span></button>
+      <button class="nav-item" data-page="monitoring"><span class="nav-icon">◴</span><span class="nav-text">90-Day Monitoring</span></button>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Administration</div>
+      <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span><span class="nav-text">Reports & Assessments</span></button>
+      <button class="nav-item" data-page="resources"><span class="nav-icon">▧</span><span class="nav-text">Programme Resources</span></button>
+      <button class="nav-item" data-page="safeguarding"><span class="nav-icon">⬡</span><span class="nav-text">Safeguarding & Referrals</span></button>
+      <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span class="nav-text">Settings & Administration</span></button>
+    </div>
   </nav>
-  <div class="nav-footer">AAMUSH TECHNOLOGIES<br>Independent programme environment · v1.0</div>
+  <div class="sidebar-foot"><strong>AAMUSH TECHNOLOGIES</strong><br>Independent programme environment · v1.0</div>
 </aside>
+
 <main class="main">
   <header class="topbar">
-    <div class="top-left"><button class="btn light mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button><div><div class="eyebrow">AAMUSH PATHWAYS / COMMAND CENTRE</div><div class="top-title" id="pageTitle">Executive Dashboard</div></div></div>
-    <div class="top-actions"><span class="pill">PROGRAMME: FOUR-DAY INTENSIVE</span><span class="pill" id="todayLabel"></span></div>
+    <div class="breadcrumb" id="breadcrumb">AAMUSH PATHWAYS / COMMAND CENTRE</div>
+    <div class="top-right"><span class="status-pill">DEVELOPMENT PROTOTYPE</span><div class="avatar">G</div></div>
   </header>
-  <div class="content" id="content"></div>
+  <div class="content" id="appContent"></div>
 </main>
 </div>
-<div class="brand-watermark">AAMUSH TECHNOLOGIES</div>
-<div id="toast" class="toast hidden" role="status"></div>
 <script>
-const STORAGE_KEY='aamush_pathways_demo_v1';
-const modules=[
-['profile','Participant Profile','Identity, aspirations and development background.','◉'],
-['programme','Four-Day Programme','Facilitator-led programme schedule and session completion.','▦'],
-['counselling','Counselling Centre','Guided conversations, session records and observations.','◎'],
-['wellbeing','Emotional Wellbeing','Check-ins, emotional observations and support needs.','♡'],
-['discovery','Self-Discovery','Strengths, interests, values and confidence.','✧'],
-['career','Dream & Career Pathways','Engineering aspiration and career pathway planning.','⌁'],
-['behaviour','Behavioural Development','Choices, accountability, honesty and boundaries.','◇'],
-['relationships','Peer & Social Relationships','Friendships, peer influence and social support.','♧'],
-['academic','Academic Recovery','Subject performance, learning gaps and targets.','▤'],
-['study','Study Timetable','Study routines, tasks and learning schedules.','◷'],
-['parent','Parent Engagement','Family communication and trust-rebuilding actions.','⌂'],
-['plan','Personal Development Plan','Goals, commitments, actions and milestones.','⚑'],
-['monitoring','90-Day Monitoring','Weekly check-ins and 30/60/90-day reviews.','◴'],
-['reports','Reports & Assessments','Recorded information and programme summaries.','▥'],
-['resources','Programme Resources','Worksheets and facilitator guidance.','▧'],
-['safeguarding','Safeguarding & Referrals','Risk concerns, safety actions and professional referrals.','⬡'],
-['settings','Settings & Administration','Programme configuration and data controls.','⚙']
-];
+(function(){
+"use strict";
+const STORAGE_KEY="aamush_pathways_v1";
 const days=[
-{date:'2 January 2027',name:'Self-Discovery, Identity & Emotional Wellbeing',theme:'Understanding myself before changing myself.',aim:'Establish rapport, understand the adolescent’s perspective and explore emotional, family, social and academic context.',tasks:['Welcome, explain purpose, privacy and limits of confidentiality','Explore interests, strengths, relationships and recent changes','Discuss sadness, withdrawal, crying and emotional experiences','Explore school experience, motivation and learning concerns','Complete age-appropriate wellbeing and safety check','Agree on immediate support needs and Day 1 reflections']},
-{date:'3 January 2027',name:'Dreams, Purpose & Personal Responsibility',theme:'The road to becoming an engineer.',aim:'Clarify the participant’s aspiration and explore choices, obstacles, resources and responsibility.',tasks:['Explore what engineering means to the participant','Complete the Road to My Dream mapping exercise','Identify internal and external obstacles without blame','Discuss honesty, trust, decision-making and consequences','Explore friendships and possible peer pressure','Create a first-step career and personal responsibility map']},
-{date:'4 January 2027',name:'Academic Reconstruction & Discipline',theme:'Building the academic foundation for my future.',aim:'Understand academic decline and develop a realistic Form Four recovery approach.',tasks:['Review available examination results and subject history','Identify subject-specific strengths and learning gaps','Explore study routines, attendance, concentration and distractions','Agree on achievable weekly learning targets','Draft a study timetable with breaks and recreation','Identify school, teacher or tutoring support required']},
-{date:'5 January 2027',name:'Character, Relationships & Personal Commitment',theme:'Becoming the person capable of pursuing my dream.',aim:'Consolidate learning and establish practical commitments and follow-up.',tasks:['Review learning and participant reflections from Days 1–3','Discuss trust, respect, honesty and repairing harm','Agree on parent–adolescent communication arrangements','Complete individual development goals and support map','Prepare a 90-day plan with measurable review points','Close with participant feedback and agreed next steps']}
+ {date:"2 January 2027",title:"Understanding Myself",theme:"Beyond My Present Circumstances",purpose:"Understand Gift's experiences, emotional needs, strengths and social environment before agreeing on change.",tasks:["Welcome, orientation and explanation of confidentiality and its limits","Private participant conversation and personal narrative","Explore the reported Form Two turning point and timeline of changes","Emotional wellbeing and safety check-in by an appropriately qualified person","Map friendships, group experiences and sources of belonging","Identify strengths, interests, protective relationships and support needs","Day 1 reflection: My Story, My Voice, My Future"]},
+ {date:"3 January 2027",title:"Rebuilding Myself",theme:"The Person I Choose to Become",purpose:"Explore personal agency, accountability, decision-making, boundaries and peer influence without shame or labelling.",tasks:["Review Day 1 reflections and participant priorities","Peer influence mapping: belonging, pressure, choices and consequences","Practise respectful refusal, boundary-setting and safe exit strategies","Explore honesty, trust, responsibility and repair after mistakes","Practise emotional regulation and problem-solving strategies","Identify positive peers, trusted adults and supportive activities","Day 2 reflection: The Turning Point"]},
+ {date:"4 January 2027",title:"Reclaiming My Education",theme:"My Dream Requires My Participation",purpose:"Understand academic barriers and turn the engineering aspiration into a realistic education pathway.",tasks:["Review academic history and current subject-level performance","Identify learning gaps and subjects needing support","Explore study avoidance, confidence, concentration and learning conditions","Research engineering pathways and relevant educational requirements","Build a realistic weekly study routine and revision strategy","Agree short-term academic targets and support arrangements","Day 3 reflection: From Where I Am to Where I Want to Be"]},
+ {date:"5 January 2027",title:"Relationships, Trust & Direction",theme:"Building a Supportive Environment",purpose:"Strengthen constructive family communication and establish an environment that supports learning and wellbeing.",tasks:["Explore family communication and trust from the participant's perspective","Identify supportive and harmful relationship patterns using specific examples","Practise communication, conflict resolution and help-seeking","Parent engagement with participant consent and clear confidentiality boundaries","Agree realistic home routines, responsibilities and academic support","Identify safe, positive social and mentoring opportunities","Day 4 reflection: The Relationships That Help Me Grow"]},
+ {date:"6 January 2027",title:"My Future, My Responsibility",theme:"Commitment, Ownership & Continuity",purpose:"Consolidate learning into a participant-owned plan and a practical 90-day support arrangement.",tasks:["Review the five-day journey and participant's own observations","Complete personal values and strengths reflection","Finalise personal code of conduct and practical commitments","Finalise academic recovery plan and study timetable","Agree family support actions and appropriate accountability","Set 30-, 60- and 90-day review dates","Write a letter to my future self and complete closing reflection"]}
 ];
-let db=loadDB();
-function loadDB(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||freshDB()}catch(e){return freshDB()}}
-function freshDB(){return {profile:{name:'Gift',reference:'AP-001',schoolYear:'Form Four · 2027',career:'Engineer',programmeStart:'2027-01-02',programmeEnd:'2027-01-05'},checks:[],notes:[],goals:[],subjects:[],tasks:[],parentNotes:[],reviews:[],referrals:[],completed:{},settings:{facilitator:'',organisation:'AAMUSH PATHWAYS'}}}
-function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(db));toast('Changes saved on this device.')}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2600)}
-function today(){return new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}
-document.getElementById('todayLabel').textContent=today();
-const content=document.getElementById('content');
-function navigate(page){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('pageTitle').textContent=page==='dashboard'?'Executive Dashboard':(modules.find(m=>m[0]===page)?.[1]||'Executive Dashboard');render(page);document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
-document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)navigate(b.dataset.page)});
-document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
-function pageHead(title,sub,action=''){return `<div class="section-head"><div><h2>${title}</h2><p>${sub}</p></div>${action}</div>`}
-function panel(title,body){return `<section class="panel"><h3>${title}</h3>${body}</section>`}
-function field(label,name,value='',type='text',extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${extra}></div>`}
-function area(label,name,value='',placeholder=''){return `<div class="field full"><label>${label}</label><textarea name="${name}" placeholder="${placeholder}">${esc(value)}</textarea></div>`}
-function formWrap(id,body,button='Save record'){return `<form id="${id}"><div class="form-grid">${body}</div><div class="btnline"><button class="btn gold" type="submit">＋ ${button}</button></div></form>`}
-function render(page='dashboard'){
-const views={dashboard:dashboardPage,profile:profilePage,programme:programmePage,counselling:counsellingPage,wellbeing:wellbeingPage,discovery:discoveryPage,career:careerPage,behaviour:behaviourPage,relationships:relationshipsPage,academic:academicPage,study:studyPage,parent:parentPage,plan:planPage,monitoring:monitoringPage,reports:reportsPage,resources:resourcesPage,safeguarding:safeguardingPage,settings:settingsPage};
-content.innerHTML=(views[page]||dashboardPage)();
-wire(page);
+const navNames={
+ dashboard:"Executive Dashboard",participant:"Participant Profile",workflow:"Programme Workflow",fourday:"Five-Day Programme",
+ counselling:"Counselling Centre",wellbeing:"Emotional Wellbeing",discovery:"Self-Discovery Lab",peer:"Peer Influence & Social Environment",
+ behaviour:"Behavioural Development",relationships:"Family & Social Relationships",career:"Dream & Career Pathways",
+ academic:"Academic Reconstruction",timetable:"Study Timetable",family:"Parent Engagement",plan:"Personal Development Plan",
+ journal:"Transformation Journal",evidence:"Development Evidence Tracker",monitoring:"90-Day Monitoring",reports:"Reports & Assessments",
+ resources:"Programme Resources",safeguarding:"Safeguarding & Referrals",settings:"Settings & Administration"
+};
+const moduleInfo={
+ participant:["Participant profile, background and developmental context.","Identity, aspirations, strengths and contextual information."],
+ workflow:["A visible pathway from initial engagement to sustained follow-up.","Track the participant's current stage, outstanding work and next action."],
+ fourday:["Facilitator-led five-day intervention: 2–6 January 2027.","A structured programme of reflection, counselling, development activities and participant-owned commitments."],
+ counselling:["A structured workspace for conversations, session planning and non-diagnostic observations.","Record only necessary, proportionate information. Do not use this prototype for confidential clinical records."],
+ wellbeing:["Participant-centred emotional check-ins and support planning.","A check-in is not a diagnosis. Significant distress or safety concerns require appropriate professional assessment."],
+ discovery:["Strengths, interests, values, identity and confidence exploration.","Support self-understanding without imposing labels or predetermined conclusions."],
+ peer:["Explore peer relationships, group belonging, pressure, autonomy and social safety.","Use specific examples and the participant's account. Do not assume a group is harmful without understanding the behaviour and context."],
+ behaviour:["Decision-making, honesty, accountability, habits and boundaries.","Focus on observable behaviour, context, repair and practical skills rather than moral labels."],
+ relationships:["Friendships, family relationships, communication and social support.","Protect the participant's private counselling space and agree what may be shared."],
+ career:["Explore aspirations and connect them to education, skills and realistic pathways.","Gift's stated engineering interest is a starting point for exploration, not a fixed career decision."],
+ academic:["Subject-level baseline, learning gaps, academic confidence and recovery targets.","Distinguish knowledge gaps, learning conditions, emotional barriers and motivation."],
+ timetable:["A manageable study routine with realistic breaks and review periods.","Adapt the timetable to school hours, available support, energy and actual learning needs."],
+ family:["Structured parent engagement and family support agreements.","Parent involvement must respect assent, confidentiality and safeguarding requirements."],
+ plan:["Participant-owned goals, actions, milestones and review dates.","Goals should be specific, achievable, meaningful and agreed with the adolescent."],
+ journal:["Private reflections, learning and personal commitments.","Avoid recording unnecessary sensitive details in this browser-based demonstration."],
+ evidence:["Track agreed actions and observable indicators of progress.","Separate participant self-report, facilitator observation and third-party information."],
+ monitoring:["30-, 60- and 90-day reviews following the initial intervention.","Sustained progress requires ongoing support; completion of activities is not proof of transformation."],
+ reports:["Programme activity, goals, review records and developmental summaries.","Reports must be proportionate, factual and shared only with authorised recipients."],
+ resources:["Facilitator guidance, reflection exercises and programme materials.","Use developmentally appropriate, culturally responsive and non-stigmatising resources."],
+ safeguarding:["Record concerns, immediate safety actions and professional referrals.","This prototype is not a safeguarding case-management system or emergency response service."],
+ settings:["Programme configuration, data controls and prototype information.","This demonstration uses browser local storage and is not suitable for real confidential records."]
+};
+function defaultState(){
+ const checks={};days.forEach((d,i)=>checks[i]=[]);
+ return {participant:{name:"Gift",reference:"AP-001",school:"",classLevel:"Form Four",aspiration:"Engineering",programmeStart:"2027-01-02",programmeEnd:"2027-01-06"},
+ checks,goals:[],journal:[],sessions:[],evidence:[],reviews:[],family:[],subjects:[],timetable:[],safeguarding:[],peerNotes:[],currentStage:0,profileNotes:"",lastSaved:null};
 }
-function dashboardPage(){
-let done=Object.values(db.completed).filter(Boolean).length,total=days.reduce((n,d)=>n+d.tasks.length,0),goals=db.goals.length,subjects=db.subjects.length;
-return `<section class="welcome"><div class="goldline">DISCOVER · TRANSFORM · ACHIEVE</div><h1>The journey to my future begins here.</h1><p>A structured space for adolescent counselling, personal development, emotional wellbeing and academic renewal. This command centre guides the facilitator through the programme and its follow-up.</p></section>
-${pageHead('Programme overview','Participant workspace and four-day delivery status.','<button class="btn gold" data-go="programme">Open programme →</button>')}
-<div class="grid">
-<div class="card metric"><div><span>Participant</span><strong>${esc(db.profile.name||'Not set')}</strong><span>${esc(db.profile.reference||'')}</span></div><div class="ico">◉</div></div>
-<div class="card metric"><div><span>Programme days</span><strong>4</strong><span>2–5 January 2027</span></div><div class="ico">▦</div></div>
-<div class="card metric"><div><span>Session activities</span><strong>${done}/${total}</strong><span>Marked complete</span></div><div class="ico">✓</div></div>
-<div class="card metric"><div><span>Development goals</span><strong>${goals}</strong><span>Recorded goals</span></div><div class="ico">⚑</div></div>
-</div>
-<div class="grid two" style="margin-top:15px">
-${panel('Four-day programme progress',`<div class="progress"><span style="width:${Math.round(done/total*100)}%"></span></div><p class="small muted">${Math.round(done/total*100)}% of activity checklist marked complete. This reflects facilitator entries, not a clinical outcome.</p>${days.map((d,i)=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span class="small"><b>Day ${i+1}</b> · ${d.name}</span><span class="tag ${db.completed['day'+i]?'':'gold'}">${db.completed['day'+i]?'Reviewed':'Pending'}</span></div>`).join('')}`)}
-${panel('Priority reminders',`<div class="notice">Use a private, respectful, developmentally appropriate approach. Explain confidentiality and its limits before recording sensitive information.</div><ul class="small muted"><li>Hear Gift’s account independently; do not rely solely on adult interpretations.</li><li>Check emotional wellbeing and safety directly where indicated.</li><li>Do not diagnose or use the software as a substitute for qualified care.</li><li>Agree on realistic academic goals and supportive follow-up.</li></ul><button class="btn light" data-go="safeguarding">Open safeguarding workspace →</button>`)}
-</div>
-${pageHead('Operational workspaces','Select a module to open its workspace.')}
-<div class="module-grid">${modules.map(m=>`<button class="module-card" data-go="${m[0]}"><span class="mi">${m[3]}</span><span><b>${m[1]}</b><small>${m[2]}</small></span></button>`).join('')}</div>
-<div class="notice"><b>Prototype and privacy notice:</b> This standalone demonstration stores entries in this browser’s local storage. It has no secure server, authentication, encryption, multi-device synchronisation or clinical-record protections. Do not enter detailed sensitive counselling or health information. Use a non-identifying demonstration profile until a secure system is implemented.</div>`;
+let state=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY));return x&&x.participant?Object.assign(defaultState(),x):defaultState()}catch(e){return defaultState()}}
+function save(){state.lastSaved=new Date().toISOString();try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){alert("The browser could not save this entry. Check available storage.");}render()}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function allTasks(){return days.reduce((n,d,i)=>n+(state.checks[i]||[]).length,0)}
+function totalTasks(){return days.reduce((n,d)=>n+d.tasks.length,0)}
+function pct(){return Math.round(allTasks()/totalTasks()*100)}
+function card(title,body,cls="span-6"){return `<section class="card ${cls}"><h3>${title}</h3>${body}</section>`}
+function notice(type,txt){return `<div class="notice ${type}">${txt}</div>`}
+function field(label,name,value="",type="text",placeholder=""){return `<div class="field"><label>${label}</label><input type="${type}" name="${name}" value="${esc(value)}" placeholder="${esc(placeholder)}"></div>`}
+function textarea(label,name,value="",placeholder=""){return `<div class="field"><label>${label}</label><textarea name="${name}" placeholder="${esc(placeholder)}">${esc(value)}</textarea></div>`}
+function select(label,name,options,value=""){return `<div class="field"><label>${label}</label><select name="${name}">${options.map(o=>`<option ${o===value?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`}
+function pageHead(id){const x=moduleInfo[id]||["",""];return `<div class="module-head"><div class="eyebrow">AAMUSH PATHWAYS / WORKSPACE</div><h1>${esc(navNames[id])}</h1><p>${esc(x[0])} ${esc(x[1])}</p></div>`}
+function workflowStrip(){const labels=["Discover","Understand","Rebuild","Realise","Sustain"];const subs=["Profile & assessment","Counselling & context","Skills & academic renewal","Goals & future pathway","90-day follow-up"];return `<div class="workflow"><div class="workflow-head"><strong>Participant development journey</strong><small>Always visible · current stage: ${labels[Math.min(state.currentStage,4)]}</small></div><div class="workflow-steps">${labels.map((x,i)=>`<div class="workflow-step ${i===state.currentStage?"current":""}"><span class="num">STAGE 0${i+1}</span><b>${x}</b><small>${subs[i]}</small></div>`).join("")}</div></div>`}
+function dashboard(){
+ const progress=pct(),goalCount=state.goals.length,doneGoals=state.goals.filter(g=>g.status==="Completed").length;
+ return `<div class="hero"><div class="eyebrow">AAMUSH PATHWAYS / COMMAND CENTRE</div><h1>Discover. Rebuild. Realise.</h1><p>An integrated adolescent development programme connecting emotional wellbeing, identity, relationships, academic renewal and future direction.</p><div class="hero-meta"><span>Participant: ${esc(state.participant.name)}</span><span>Reference: ${esc(state.participant.reference)}</span><span>2–6 January 2027 · Five days</span></div></div>
+ ${workflowStrip()}
+ <div class="section-title"><div><h2>Programme overview</h2><p>Participant workspace and intervention delivery status.</p></div><button class="btn primary" data-go="fourday">Open five-day programme →</button></div>
+ <div class="grid">
+ ${`<div class="card span-3"><div class="metric"><div><div class="metric-label">Programme days</div><div class="metric-value">5</div><div class="metric-note">2–6 January 2027</div></div><div class="metric-icon">▦</div></div></div>`}
+ ${`<div class="card span-3"><div class="metric"><div><div class="metric-label">Session activities</div><div class="metric-value">${allTasks()}/${totalTasks()}</div><div class="metric-note">Facilitator-marked complete</div></div><div class="metric-icon">✓</div></div><div class="progress"><span style="width:${progress}%"></span></div><div class="small">${progress}% activity checklist completion</div></div>`}
+ ${`<div class="card span-3"><div class="metric"><div><div class="metric-label">Development goals</div><div class="metric-value">${goalCount}</div><div class="metric-note">${doneGoals} marked completed</div></div><div class="metric-icon">⚑</div></div></div>`}
+ ${`<div class="card span-3"><div class="metric"><div><div class="metric-label">90-day reviews</div><div class="metric-value">${state.reviews.length}/3</div><div class="metric-note">Reviews recorded</div></div><div class="metric-icon">◴</div></div></div>`}
+ ${card("Five-day intervention status",days.map((d,i)=>`<div class="list-row"><span class="dot" style="background:${(state.checks[i]||[]).length===d.tasks.length?"#247b60":"#c5a15a"}"></span><div style="flex:1"><b>Day ${i+1} · ${d.title}</b><small>${d.date} · ${(state.checks[i]||[]).length}/${d.tasks.length} activities · ${d.theme}</small></div><span class="tag ${(state.checks[i]||[]).length===d.tasks.length?"green":"amber"}">${(state.checks[i]||[]).length===d.tasks.length?"Complete":"In progress"}</span></div>`).join(""),"span-7")}
+ ${card("Priority facilitator reminders",`<div class="list"><div class="list-row"><span class="dot"></span><div><b>Hear Gift's account independently</b><small>Do not rely solely on adult interpretations of events.</small></div></div><div class="list-row"><span class="dot"></span><div><b>Explore the Form Two turning point</b><small>Investigate peer-group influence using specific examples and context.</small></div></div><div class="list-row"><span class="dot"></span><div><b>Check emotional wellbeing and safety</b><small>Refer significant concerns to appropriately qualified professionals.</small></div></div><div class="list-row"><span class="dot"></span><div><b>Build a realistic academic recovery plan</b><small>Connect current subject needs to Form Four requirements.</small></div></div><div class="list-row"><span class="dot"></span><div><b>Protect privacy and dignity</b><small>Explain confidentiality and its limits before sensitive discussions.</small></div></div></div><div class="actions"><button class="btn" data-go="safeguarding">Open safeguarding →</button><button class="btn" data-go="peer">Peer influence workspace →</button></div>`,"span-5")}
+ ${card("Next actions",`<div class="list"><div class="list-row"><span class="dot"></span><div><b>Complete participant profile</b><small>Confirm school context and participant priorities.</small></div></div><div class="list-row"><span class="dot"></span><div><b>Establish initial wellbeing and academic baselines</b><small>Use appropriate, non-diagnostic methods.</small></div></div><div class="list-row"><span class="dot"></span><div><b>Agree participant-owned development goals</b><small>Set realistic actions and review dates.</small></div></div></div><div class="actions"><button class="btn primary" data-go="participant">Review participant profile →</button></div>`,"span-12")}
+ </div>`;
 }
-function profilePage(){let p=db.profile;return pageHead('Participant profile','Minimum identifying information and programme context.')+panel('Participant information',formWrap('profileForm',field('Participant display name','name',p.name)+field('Reference code','reference',p.reference)+field('Educational stage','schoolYear',p.schoolYear)+field('Career aspiration','career',p.career)+field('Programme start','programmeStart',p.programmeStart,'date')+field('Programme end','programmeEnd',p.programmeEnd,'date'),'Save profile'))+panel('Profile guidance','<p class="small muted">Use only information necessary for programme delivery. Do not store addresses, contact details, diagnoses, detailed trauma narratives or other sensitive personal information in this browser prototype.</p>')}
-function programmePage(){return pageHead('Four-day programme','Facilitator schedule, session objectives and activity checklists.')+days.map((d,i)=>{let list=d.tasks.map((t,j)=>`<label class="checkrow"><input type="checkbox" data-check="day${i}-${j}" ${db.completed[`day${i}-${j}`]?'checked':''}> <span>${t}</span></label>`).join('');let n=d.tasks.filter((_,j)=>db.completed[`day${i}-${j}`]).length;return `<section class="panel"><div class="day-card"><div class="eyebrow">DAY ${i+1} · ${d.date}</div><h3>${d.name}</h3><p><b>${d.theme}</b></p><p>${d.aim}</p><div class="progress"><span style="width:${n/d.tasks.length*100}%"></span></div><p class="small">${n} of ${d.tasks.length} activities checked</p></div><div class="checklist" style="margin-top:13px">${list}</div></section>`}).join('')+`<div class="notice">Session completion is a facilitator checklist only. Do not interpret completed activities as evidence that a participant has recovered or that a risk has been resolved.</div>`}
-function counsellingPage(){return pageHead('Counselling centre','Record session metadata and brief, non-sensitive facilitator reflections.')+panel('New session record',formWrap('counselForm',`<div class="field"><label>Programme day</label><select name="day"><option>Day 1</option><option>Day 2</option><option>Day 3</option><option>Day 4</option><option>Follow-up</option></select></div>${field('Session date','date','','date')}${field('Session focus','focus','','text','required')}${field('Facilitator','facilitator',db.settings.facilitator)}${area('Brief non-sensitive summary','summary','','Avoid detailed health, trauma or safeguarding disclosures in this prototype.')}`,'Save session'))+panel('Recorded sessions',db.notes.length?`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Day</th><th>Focus</th><th>Facilitator</th></tr></thead><tbody>${db.notes.map(n=>`<tr><td>${esc(n.date)}</td><td>${esc(n.day)}</td><td>${esc(n.focus)}<br><span class="muted">${esc(n.summary)}</span></td><td>${esc(n.facilitator)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No session records yet.</div>')}
-function wellbeingPage(){return pageHead('Emotional wellbeing','Non-diagnostic check-ins and support observations. Use qualified assessment when indicated.')+`<div class="notice">This is not a validated mental health screening instrument and cannot diagnose depression, anxiety or other conditions. If there is concern about self-harm or suicide, ask directly and arrange an appropriate professional assessment. Immediate danger requires urgent local emergency or health-facility support.</div>`+panel('Wellbeing check-in',formWrap('wellForm',`<div class="field"><label>Date</label><input name="date" type="date"></div><div class="field"><label>Participant’s own description</label><select name="mood"><option value="">Select if participant wishes</option><option>Okay / settled</option><option>Sad / low</option><option>Worried / anxious</option><option>Angry / frustrated</option><option>Overwhelmed</option><option>Prefer not to say</option></select></div><div class="field"><label>Support requested</label><select name="support"><option>None stated</option><option>Would like to talk</option><option>Parent / trusted adult support</option><option>Qualified professional assessment</option></select></div>${area('Brief observation (non-diagnostic)','observation','')}`,'Save check-in'))+panel('Check-in history',db.checks.length?`<div class="table-wrap"><table><tr><th>Date</th><th>Self-description</th><th>Support</th></tr>${db.checks.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.mood)}</td><td>${esc(x.support)}</td></tr>`).join('')}</table></div>`:'<div class="empty">No check-ins recorded.</div>')}
-function discoveryPage(){return pageHead('Self-discovery','Explore strengths, interests, values and the participant’s own understanding of change.')+panel('Reflection prompts',`<ul class="small"><li>What activities make you feel capable or interested?</li><li>What do people who know you well appreciate about you?</li><li>What matters most to you in a friendship?</li><li>What has changed recently in your life?</li><li>What kind of support helps you feel safe enough to talk?</li></ul>`)+panel('Reflection record',formWrap('discoveryForm',area('Strengths identified by participant','strengths')+area('Interests and activities','interests')+area('Personal values','values')+area('Support that would help','support'),'Save reflection'))}
-function careerPage(){return pageHead('Dream & career pathways','Turn the engineering aspiration into an informed, achievable learning pathway.')+panel('Road to My Dream',`<div class="grid three"><div class="card"><h3>Destination</h3><p class="small muted">What does becoming an engineer mean to me?</p></div><div class="card"><h3>Road conditions</h3><p class="small muted">What subjects, qualifications and habits are required?</p></div><div class="card"><h3>Support</h3><p class="small muted">Who can guide me and help remove barriers?</p></div></div>`)+panel('Career pathway reflection',formWrap('careerForm',field('Career aspiration','career',db.profile.career)+area('Why this career matters to me','why')+area('What I need to learn about this career','requirements')+area('Obstacles and support needed (include environmental barriers)','obstacles')+area('My next practical step','next'),'Save career plan'))}
-function behaviourPage(){return pageHead('Behavioural development','Promote accountability without labelling, shaming or assuming motives.')+panel('Reflection framework',`<ol class="small"><li>What happened? Describe observable facts without insults or labels.</li><li>What was I thinking and feeling at the time?</li><li>Who was affected and how?</li><li>What responsibility is mine?</li><li>What repair or safer choice is possible now?</li><li>What support would help me make a different choice next time?</li></ol>`)+panel('Behaviour reflection record',formWrap('behaviourForm',field('Date','date','','date')+field('Topic','topic','','text','required')+area('Participant’s perspective','perspective')+area('Impact and responsibility','impact')+area('Agreed repair or next step','action'),'Save reflection'))}
-function relationshipsPage(){return pageHead('Peer & social relationships','Understand friendship, belonging, boundaries and possible peer pressure.')+panel('Conversation prompts',`<ul class="small"><li>Who do you feel comfortable spending time with?</li><li>Can you disagree with friends without fearing rejection?</li><li>Have you felt pressured to do something you did not want to do?</li><li>Who can you approach if a friendship becomes unsafe?</li></ul>`)+panel('Social support map',formWrap('socialForm',area('People and settings that feel supportive','supportive')+area('Situations where boundaries are needed','boundaries')+area('What I can say when I feel pressured','response')+area('Trusted adults I can approach','trusted'),'Save support map'))}
-function academicPage(){return pageHead('Academic recovery','Use actual school records where available. Avoid treating a single result as a complete measure of ability.')+panel('Add subject baseline',formWrap('subjectForm',field('Subject','subject','','text','required')+field('Most recent result / grade','result')+field('Target result','target')+field('Learning gap or support needed','gap')+field('Review date','reviewDate','','date'),'Add subject'))+panel('Subject recovery tracker',db.subjects.length?`<div class="table-wrap"><table><tr><th>Subject</th><th>Baseline</th><th>Target</th><th>Learning gap / support</th><th>Review</th></tr>${db.subjects.map(s=>`<tr><td>${esc(s.subject)}</td><td>${esc(s.result)}</td><td>${esc(s.target)}</td><td>${esc(s.gap)}</td><td>${esc(s.reviewDate)}</td></tr>`).join('')}</table></div>`:'<div class="empty">No subject baselines entered.</div>')}
-function studyPage(){return pageHead('Study timetable','Build a realistic routine with breaks, sleep, recreation and school commitments.')+panel('Add study task',formWrap('taskForm',field('Date','date','','date')+field('Subject','subject','','text','required')+field('Start time','start','','time')+field('Duration (minutes)','duration','','number')+area('Specific learning task','task'),'Add study task'))+panel('Study schedule',db.tasks.length?`<div class="table-wrap"><table><tr><th>Date</th><th>Time</th><th>Subject</th><th>Task</th><th>Status</th></tr>${db.tasks.map((t,i)=>`<tr><td>${esc(t.date)}</td><td>${esc(t.start)} · ${esc(t.duration)} min</td><td>${esc(t.subject)}</td><td>${esc(t.task)}</td><td><button class="btn ${t.done?'light':'gold'}" data-task="${i}">${t.done?'Completed':'Mark done'}</button></td></tr>`).join('')}</table></div>`:'<div class="empty">No study tasks scheduled.</div>')}
-function parentPage(){return pageHead('Parent engagement','Support constructive communication, clear boundaries and collaborative problem-solving.')+panel('Parent meeting record',formWrap('parentForm',field('Meeting date','date','','date')+field('Participants','participants')+area('Strengths and support offered','support')+area('Agreed expectations and boundaries','expectations')+area('Follow-up actions','followup'),'Save meeting'))+panel('Meeting history',db.parentNotes.length?db.parentNotes.map(x=>`<div class="checkrow"><b>${esc(x.date)}</b> · ${esc(x.participants)}<br>${esc(x.followup)}</div>`).join(''):'<div class="empty">No parent meetings recorded.</div>')}
-function planPage(){return pageHead('Personal development plan','Convert the participant’s priorities into specific, achievable and reviewable actions.')+panel('Add development goal',formWrap('goalForm',field('Goal area','area','','text','required')+field('Target date','date','','date')+field('How will progress be recognised?','measure')+area('Action steps','steps')+area('Support required','support'),'Add goal'))+panel('Development goals',db.goals.length?db.goals.map((g,i)=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(g.area)}</b><span class="tag ${g.done?'':'gold'}">${g.done?'Completed':'In progress'}</span></div><p class="small muted">${esc(g.steps)} · Target: ${esc(g.date)}</p><p class="small">Measure: ${esc(g.measure)} | Support: ${esc(g.support)}</p><button class="btn light" data-goal="${i}">${g.done?'Reopen goal':'Mark completed'}</button></div>`).join(''):'<div class="empty">No development goals recorded.</div>')}
-function monitoringPage(){return pageHead('90-day monitoring','Schedule supportive follow-up at weekly, 30-, 60- and 90-day intervals.')+panel('Record follow-up review',formWrap('reviewForm',field('Review date','date','','date')+field('Review point','period','Week 1')+field('Academic progress','academic')+field('Wellbeing and support','wellbeing')+area('Participant’s reflections and next actions','notes'),'Save review'))+panel('Review history',db.reviews.length?`<div class="table-wrap"><table><tr><th>Date</th><th>Review</th><th>Academic</th><th>Wellbeing / support</th><th>Next actions</th></tr>${db.reviews.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.period)}</td><td>${esc(r.academic)}</td><td>${esc(r.wellbeing)}</td><td>${esc(r.notes)}</td></tr>`).join('')}</table></div>`:'<div class="empty">No follow-up reviews recorded.</div>')}
-function reportsPage(){return pageHead('Reports & assessments','Review recorded programme data and export a basic summary for authorised use.')+panel('Programme summary',`<div class="grid three"><div class="card"><span class="muted small">Session notes</span><h2>${db.notes.length}</h2></div><div class="card"><span class="muted small">Wellbeing check-ins</span><h2>${db.checks.length}</h2></div><div class="card"><span class="muted small">Follow-up reviews</span><h2>${db.reviews.length}</h2></div></div><div class="btnline"><button class="btn gold" id="exportReport">Export summary (JSON)</button><button class="btn light" id="printReport">Print this page</button></div>`)+panel('Reporting principles','<p class="small muted">Distinguish participant statements, facilitator observations and verified records. Avoid diagnostic conclusions. Share reports only with authorised people and in accordance with applicable safeguarding, privacy and consent requirements.</p>')}
-function resourcesPage(){const resources=[['Facilitator opening','Explain the purpose, voluntary participation, privacy and limits of confidentiality.'],['Road to My Dream','Map destination, road conditions, barriers, support and first steps.'],['Reflective listening','Use open questions, listen without interruption and summarise neutrally.'],['Academic review','Use subject results, teacher feedback and the learner’s own account.'],['Goal setting','Use specific actions, realistic timeframes and observable indicators.'],['Closing reflection','Ask what was useful, what felt difficult and what support is wanted next.']];return pageHead('Programme resources','Practical prompts and facilitation reminders for the four-day programme.')+`<div class="grid two">${resources.map(r=>`<div class="card"><h3>${r[0]}</h3><p class="small muted">${r[1]}</p></div>`).join('')}</div>`}
-function safeguardingPage(){return pageHead('Safeguarding & referrals','Document safety actions with care. This prototype is not a clinical risk assessment or emergency response service.')+`<div class="notice"><b>Immediate safety:</b> If the adolescent may be in immediate danger or has current intent, plan or means to harm himself or another person, do not leave him unsupported. Involve a safe responsible adult and obtain urgent assessment from an appropriate health facility or emergency service. Follow local child-protection procedures.</div>`+panel('Safeguarding principles',`<ul class="small"><li>Speak privately and calmly, using direct, age-appropriate questions.</li><li>Do not promise absolute secrecy; explain when information must be shared to protect safety.</li><li>Do not investigate alleged abuse yourself or confront a suspected perpetrator.</li><li>Record only necessary facts, the adolescent’s words where essential, actions taken and referrals.</li><li>Refer to qualified child and adolescent mental health or safeguarding professionals when indicated.</li></ul>`)+panel('Restricted action log (minimal metadata only)',formWrap('referralForm',field('Date','date','','date')+field('Concern category','category','','text','required')+field('Action taken','action')+field('Referral status','status','Not assessed')+area('Non-identifying action summary','summary'),'Save action log'))+panel('Action log',db.referrals.length?db.referrals.map(r=>`<div class="checkrow"><b>${esc(r.date)}</b> · ${esc(r.category)} · ${esc(r.status)}<br>${esc(r.action)} ${esc(r.summary)}</div>`).join(''):'<div class="empty">No action logs recorded.</div>')}
-function settingsPage(){return pageHead('Settings & administration','Configure the demonstration workspace and manage locally stored prototype data.')+panel('Programme settings',formWrap('settingsForm',field('Facilitator display name','facilitator',db.settings.facilitator)+field('Organisation','organisation',db.settings.organisation),'Save settings'))+panel('Data controls',`<p class="small muted">Data is stored only in this browser using localStorage. Clearing browser data may permanently remove it. This is not a secure clinical record system.</p><div class="btnline"><button class="btn light" id="backupData">Download local backup</button><label class="btn light" for="restoreFile">Import backup</label><input class="hidden" id="restoreFile" type="file" accept="application/json"><button class="btn danger" id="clearData">Clear all local data</button></div><div class="notice">Do not deploy publicly with identifiable participant information. A secure production system requires server-side authentication, role-based permissions, encryption, audit controls, secure backups and appropriate data-protection review.</div>`)}
-function wire(page){
-content.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
-const on=(id,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(el).entries());fn(d);save();render(page)})};
-on('profileForm',d=>db.profile={...db.profile,...d});
-on('counselForm',d=>db.notes.push(d));
-on('wellForm',d=>db.checks.push(d));
-on('discoveryForm',d=>db.discovery=d);
-on('careerForm',d=>{db.career=d;db.profile.career=d.career||db.profile.career});
-on('behaviourForm',d=>db.behaviour=(db.behaviour||[]).concat(d));
-on('socialForm',d=>db.social=d);
-on('subjectForm',d=>db.subjects.push(d));
-on('taskForm',d=>db.tasks.push({...d,done:false}));
-on('parentForm',d=>db.parentNotes.push(d));
-on('goalForm',d=>db.goals.push({...d,done:false}));
-on('reviewForm',d=>db.reviews.push(d));
-on('referralForm',d=>db.referrals.push(d));
-on('settingsForm',d=>db.settings=d);
-content.querySelectorAll('[data-check]').forEach(c=>c.addEventListener('change',()=>{db.completed[c.dataset.check]=c.checked;save();render(page)}));
-content.querySelectorAll('[data-task]').forEach(b=>b.addEventListener('click',()=>{db.tasks[+b.dataset.task].done=!db.tasks[+b.dataset.task].done;save();render(page)}));
-content.querySelectorAll('[data-goal]').forEach(b=>b.addEventListener('click',()=>{db.goals[+b.dataset.goal].done=!db.goals[+b.dataset.goal].done;save();render(page)}));
-const exp=document.getElementById('exportReport');if(exp)exp.onclick=()=>download('aamush-pathways-summary.json',{profile:db.profile,programme:days.map((d,i)=>({day:i+1,title:d.name,completed:db.completed})),counts:{sessions:db.notes.length,checkins:db.checks.length,goals:db.goals.length,subjects:db.subjects.length,reviews:db.reviews.length}});
-const print=document.getElementById('printReport');if(print)print.onclick=()=>window.print();
-const backup=document.getElementById('backupData');if(backup)backup.onclick=()=>download('aamush-pathways-local-backup.json',db);
-const restore=document.getElementById('restoreFile');if(restore)restore.onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.profile||!x.settings)throw Error('Invalid backup');db=x;save();render(page);toast('Backup imported.')}catch(err){toast('Could not import this backup.')}};
-const clear=document.getElementById('clearData');if(clear)clear.onclick=()=>{if(confirm('Permanently clear all AAMUSH PATHWAYS data stored in this browser?')){db=freshDB();save();render('dashboard')}};
+function participant(){
+ const p=state.participant;
+ return `${pageHead("participant")}<div class="grid">
+ ${card("Participant identity",`<form id="participantForm"><div class="form-grid">${field("Participant name","name",p.name)}${field("Participant reference","reference",p.reference)}${field("School","school",p.school)}${field("Current / next class","classLevel",p.classLevel)}${field("Career interest","aspiration",p.aspiration)}${field("Programme start","programmeStart",p.programmeStart,"date")}${field("Programme end","programmeEnd",p.programmeEnd,"date")}</div><div class="actions"><button class="btn primary">Save participant profile</button></div></form>`,"span-7")}
+ ${card("Development context",`${notice("warn","Use this demonstration profile only. Do not enter detailed counselling, health, abuse, family-conflict or other sensitive personal information into this local prototype.")}${textarea("Non-sensitive facilitator planning note","profileNotes",state.profileNotes,"Record only brief, non-identifying programme planning information.")}<div class="actions"><button class="btn" data-action="save-profile-notes">Save planning note</button></div>`,"span-5")}
+ ${card("Participant-centred practice",`<ul class="small"><li>Invite the adolescent's own account and priorities.</li><li>Explain privacy, confidentiality and safeguarding limits in age-appropriate language.</li><li>Seek appropriate parent/guardian consent and adolescent assent under applicable requirements.</li><li>Do not label the participant by past behaviour or academic results.</li><li>Record strengths, protective factors and support needs alongside difficulties.</li></ul>`,"span-12")}
+ </div>`;
 }
-function download(name,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-render('dashboard');
+function workflow(){
+ const stages=[["Discover","Registration, initial conversation, strengths and developmental baseline."],["Understand","Emotional wellbeing, peer environment, family context and counselling needs."],["Rebuild","Emotional skills, behavioural strategies, academic reconstruction and routines."],["Realise","Personal goals, career pathway, family agreements and participant commitments."],["Sustain","30-, 60- and 90-day reviews, evidence, adjustments and continuing support."]];
+ return `${pageHead("workflow")}<div class="grid">${stages.map((s,i)=>card(`<div class="day-top"><h3>Stage 0${i+1} · ${s[0]}</h3><span class="tag ${i===state.currentStage?"amber":i<state.currentStage?"green":""}">${i===state.currentStage?"Current":i<state.currentStage?"Reviewed":"Upcoming"}</span></div>`,`<p>${s[1]}</p><button class="btn small-btn" data-action="stage" data-stage="${i}">${i===state.currentStage?"Keep current stage":"Set as current stage"}</button>`,"span-4")).join("")}
+ ${card("Workflow operating rule",notice("info","The workflow guides the facilitator; it does not impose a rigid clinical sequence. Safeguarding, immediate safety and urgent professional referral take precedence over routine programme activities."),"span-12")}</div>`;
+}
+function fourday(){
+ return `${pageHead("fourday")}<div class="notice info">Five-day delivery confirmed: 2–6 January 2027. Activities are facilitator-led and should be adapted to Gift's needs, pace, consent/assent and emotional state. Completion is not proof of psychological or behavioural transformation.</div><div class="section-title"><div><h2>Intervention schedule</h2><p>Mark an activity complete only when it has actually been delivered and reviewed.</p></div><span class="tag amber">${allTasks()} of ${totalTasks()} activities completed</span></div><div class="module-grid">${days.map((d,i)=>`<section class="card"><div class="day-top"><div><div class="kicker">${d.date} · DAY ${i+1}</div><h3 style="margin:5px 0 0">${d.title}</h3></div><span class="tag">${(state.checks[i]||[]).length}/${d.tasks.length}</span></div><p><b>${d.theme}</b></p><p>${d.purpose}</p><div class="progress"><span style="width:${Math.round((state.checks[i]||[]).length/d.tasks.length*100)}%"></span></div>${d.tasks.map((t,j)=>`<label class="check-row"><input type="checkbox" data-day="${i}" data-task="${j}" ${(state.checks[i]||[]).includes(j)?"checked":""}><span>${esc(t)}</span></label>`).join("")}</section>`).join("")}</div>`;
+}
+function genericModule(id){
+ const forms={
+ counselling:["Session planning record","Session date","Session focus","Participant's stated priority","Facilitator reflection (non-sensitive)","Agreed next step"],
+ wellbeing:["Wellbeing check-in","Check-in date","How would the participant describe their current feelings?","What support would be helpful?","Agreed coping or support action","Follow-up needed"],
+ discovery:["Self-discovery exercise","Exercise date","Strengths identified by participant","Interests and values","What the participant wants to understand better","Next reflection activity"],
+ peer:["Peer influence and social environment","Review date","What does the participant value about these friendships?","Specific examples of pressure or influence (avoid names where possible)","Can the participant disagree or leave safely?","Positive support and boundary action"],
+ behaviour:["Behaviour and decision-making reflection","Review date","Behaviour or decision being explored","Context, triggers and influences","Possible consequences and alternative choices","Repair or accountability action"],
+ relationships:["Relationship reflection","Review date","Relationship area","Participant's perspective","Communication or boundary skill to practise","Agreed supportive action"],
+ career:["Career pathway exploration","Review date","Career interest","Subjects and qualifications to investigate","Skills or exposure opportunities","Next career exploration action"],
+ academic:["Academic baseline and recovery target","Review date","Subject","Current performance / baseline","Learning gap or barrier","Target and support action"],
+ family:["Parent engagement record","Meeting date","Purpose of engagement","Agreed family support action","Information approved for sharing by participant","Follow-up date"],
+ safeguarding:["Safeguarding action log","Date","Concern category (non-identifying)","Immediate safety action taken","Professional / statutory referral action","Follow-up responsibility"]
+ };
+ const data=forms[id];
+ if(!data)return `${pageHead(id)}<div class="notice info">This workspace is part of the programme architecture. Use the related development plan, evidence and monitoring modules to record agreed actions without entering sensitive clinical information.</div>`;
+ let extra="";
+ if(id==="peer")extra=`<div class="notice warn">Do not assume that a friendship group is harmful based only on adult disapproval. Explore specific behaviours, coercion, bullying, threats, substance exposure, exploitation, truancy or other risks where relevant. Do not encourage unsafe confrontation or abrupt isolation from all peers.</div>${card("Peer relationship mapping",`<div class="list"><div class="list-row"><span class="dot"></span><div><b>Growth-supporting relationships</b><small>People who respect boundaries and encourage learning, safety and wellbeing.</small></div></div><div class="list-row"><span class="dot"></span><div><b>Neutral relationships</b><small>Relationships that do not consistently support or undermine the participant's goals.</small></div></div><div class="list-row"><span class="dot"></span><div><b>Relationships requiring boundaries or support</b><small>Relationships involving pressure, manipulation, harm or repeated interference with wellbeing.</small></div></div></div>`,"span-12")}`;
+ if(id==="wellbeing")extra=notice("warn","This is a supportive check-in, not a validated screening instrument or diagnosis. Ask directly and calmly about immediate safety when indicated. If there is risk of self-harm, abuse or immediate danger, follow safeguarding procedures and obtain qualified help.");
+ if(id==="safeguarding")extra=notice("danger","If a child is in immediate danger, prioritise immediate safety and contact appropriate local emergency, child-protection or clinical services. Do not rely on this prototype to manage a safeguarding case. Record only the minimum necessary information in a properly secured system.");
+ const labels=data.slice(2);
+ return `${pageHead(id)}<div class="module-grid"><section class="card"><h3>${data[0]}</h3><form id="moduleForm" data-module="${id}"><div class="field"><label>${data[1]}</label><input name="date" type="date" value="2027-01-02"></div>${labels.map((x,i)=>textarea(x,"f"+i,"","Enter a brief, proportionate note...")).join("")}<div class="actions"><button class="btn primary">Save entry</button></div></form></section><section class="card"><h3>Practice guidance</h3><p>${esc(moduleInfo[id][1])}</p>${extra||notice("info","Keep records factual, proportionate and respectful. Distinguish the participant's own account from facilitator observations and information supplied by others.")}</section><section class="card wide"><h3>Saved entries</h3><div id="entries-${id}">${renderEntries(id)}</div></section></div>`;
+}
+function renderEntries(id){
+ const key=id==="peer"?"peerNotes":id==="family"?"family":id==="safeguarding"?"safeguarding":id==="evidence"?"evidence":id==="journal"?"journal":id==="counselling"?"sessions":null;
+ const arr=key?state[key]:[];
+ if(!arr||!arr.length)return `<div class="empty">No entries recorded in this workspace.</div>`;
+ return `<div class="list">${arr.slice().reverse().map((e,i)=>`<div class="list-row"><span class="dot"></span><div style="flex:1"><b>${esc(e.title||e.date||"Entry")}</b><small>${esc(e.date||"")} · ${esc(e.summary||"Saved programme entry")}</small></div></div>`).join("")}</div>`;
+}
+function career(){
+ return `${pageHead("career")}<div class="grid">${card("Gift's stated career interest",`<div class="kicker">Exploration pathway</div><div style="font-size:24px;font-weight:850;margin:8px 0">Engineering</div><p>This is a starting point for exploration. The participant should be free to refine or change the aspiration as understanding develops.</p><div class="actions"><button class="btn" data-go="academic">Connect to academic plan →</button></div>`,"span-5")}
+ ${card("Career pathway investigation",`<div class="list"><div class="list-row"><span class="dot"></span><div><b>Explore engineering fields</b><small>Civil, mechanical, electrical, computer, chemical and other disciplines.</small></div></div><div class="list-row"><span class="dot"></span><div><b>Investigate education routes</b><small>Confirm current Tanzanian subject and qualification requirements from authoritative institutions.</small></div></div><div class="list-row"><span class="dot"></span><div><b>Connect subjects to the aspiration</b><small>Explore mathematics, physics and other relevant subject requirements.</small></div></div><div class="list-row"><span class="dot"></span><div><b>Develop exposure and skills</b><small>Projects, clubs, practical problem-solving and appropriate mentors.</small></div></div></div>`,"span-7")}
+ ${card("Pathway action record",`<form id="moduleForm" data-module="career"><div class="form-grid">${field("Review date","date","2027-01-04","date")}${field("Career interest","f0","Engineering")}</div>${textarea("Subjects / qualifications to investigate","f1")}${textarea("Skills or exposure opportunities","f2")}${textarea("Next action","f3")}<button class="btn primary">Save career action</button></form>`,"span-12")}</div>`;
+}
+function plan(){
+ return `${pageHead("plan")}<div class="module-grid"><section class="card"><h3>Add a participant-owned development goal</h3><form id="goalForm">${field("Development goal","goal","")}${select("Development domain","domain",["Emotional wellbeing","Identity and confidence","Peer relationships","Behaviour and responsibility","Family relationships","Academic recovery","Career pathway","Personal independence"],"Academic recovery")}${field("Target review date","due","2027-02-01","date")}${textarea("Practical actions and support required","actions")}<button class="btn primary">Add development goal</button></form></section><section class="card"><h3>Goal-setting standard</h3><p>Goals should be specific, realistic, meaningful to the adolescent and jointly agreed. Avoid coercive promises or goals based solely on adult preferences.</p>${notice("info","A goal is not complete because it has been written down. Review evidence, barriers and the participant's own assessment before changing its status.")}</section><section class="card wide"><h3>Development goals</h3>${state.goals.length?`<div class="table-wrap"><table><thead><tr><th>Goal</th><th>Domain</th><th>Review date</th><th>Status</th><th>Action</th></tr></thead><tbody>${state.goals.map((g,i)=>`<tr><td><strong>${esc(g.goal)}</strong><br><span class="small">${esc(g.actions||"")}</span></td><td>${esc(g.domain)}</td><td>${esc(g.due)}</td><td><select data-goal-status="${i}">${["Not started","In progress","Completed","Revised"].map(x=>`<option ${g.status===x?"selected":""}>${x}</option>`).join("")}</select></td><td><button class="btn small-btn danger" data-delete-goal="${i}">Delete</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No development goals recorded yet.</div>`}</section></div>`;
+}
+function journal(){
+ return `${pageHead("journal")}<div class="module-grid"><section class="card"><h3>Participant reflection</h3><form id="journalForm">${field("Entry date","date","2027-01-02","date")}${select("Reflection stage","stage",["Day 1 · Understanding Myself","Day 2 · Rebuilding Myself","Day 3 · Reclaiming My Education","Day 4 · Relationships, Trust & Direction","Day 5 · My Future, My Responsibility","30-day review","60-day review","90-day review"])}${textarea("What did I learn about myself?","learning")}${textarea("What do I want to do differently?","change")}${textarea("What support would help me?","support")}<button class="btn primary">Save reflection</button></form></section><section class="card"><h3>Reflection principles</h3><p>The journal belongs to the participant. Explain who can read it and why before inviting entries. Do not promise absolute confidentiality where safeguarding duties apply.</p>${notice("warn","Do not use this local demonstration to store private disclosures or detailed sensitive reflections. Use a secure, governed record system for real participants.")}</section><section class="card wide"><h3>Saved reflections</h3>${state.journal.length?state.journal.slice().reverse().map(x=>`<div class="list-row"><span class="dot"></span><div><b>${esc(x.stage)} · ${esc(x.date)}</b><small>${esc(x.learning||"Reflection saved")}</small></div></div>`).join(""):`<div class="empty">No reflections recorded.</div>`}</section></div>`;
+}
+function evidence(){
+ return `${pageHead("evidence")}<div class="module-grid"><section class="card"><h3>Record evidence of progress</h3><form id="evidenceForm">${field("Date","date","2027-01-02","date")}${select("Development domain","domain",["Emotional wellbeing","Self-awareness","Peer relationships","Behaviour and responsibility","Family relationships","Academic engagement","Study routine","Career exploration","Independence"])}${select("Evidence source","source",["Participant self-report","Facilitator observation","Parent / guardian report (appropriately agreed)","School information (appropriately authorised)"])}${textarea("Observable evidence or participant account","evidence")}<button class="btn primary">Save evidence record</button></form></section><section class="card"><h3>Evidence quality</h3><p>Record what was observed or reported, by whom and in what context. Avoid judgemental language and unsupported claims.</p>${notice("info","Activity completion, self-report and observed behaviour are different evidence types. Do not combine them into a single unsupported transformation score.")}</section><section class="card wide"><h3>Evidence register</h3>${state.evidence.length?state.evidence.slice().reverse().map(e=>`<div class="list-row"><span class="dot"></span><div><b>${esc(e.domain)} · ${esc(e.date)}</b><small>${esc(e.source)} — ${esc(e.evidence)}</small></div></div>`).join(""):`<div class="empty">No evidence records entered.</div>`}</section></div>`;
+}
+function monitoring(){
+ const milestones=[["30-day review","2027-02-05"],["60-day review","2027-03-07"],["90-day review","2027-04-06"]];
+ return `${pageHead("monitoring")}<div class="notice info">The five-day intervention initiates the development process. The 90-day period supports review and adjustment; it is not a guarantee of complete or linear change.</div><div class="grid">${milestones.map((m,i)=>card(m[0],`<div class="kicker">${m[1]}</div><p>${["Review adjustment to routines, emotional support, attendance and initial academic engagement.","Review consistency, barriers, peer environment, family support and academic progress.","Evaluate sustained progress, participant priorities, continuing support and next steps."][i]}</p><button class="btn small-btn" data-review="${i}">Record ${m[0]}</button>`,"span-4")).join("")}
+ ${card("Review records",state.reviews.length?state.reviews.map(r=>`<div class="list-row"><span class="dot"></span><div><b>${esc(r.title)} · ${esc(r.date)}</b><small>${esc(r.summary)}</small></div></div>`).join(""):`<div class="empty">No monitoring reviews recorded.</div>`,"span-12")}</div>`;
+}
+function timetable(){
+ return `${pageHead("timetable")}<div class="module-grid"><section class="card"><h3>Add a study session</h3><form id="timeForm">${select("Day","day",["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"])}${field("Start time","start","16:00","time")}${field("End time","end","16:45","time")}${field("Subject / task","subject","Mathematics")}${textarea("Specific learning task","task")}<button class="btn primary">Add timetable session</button></form></section><section class="card"><h3>Study routine principles</h3><ul class="small"><li>Begin with achievable study blocks and scheduled breaks.</li><li>Prioritise subjects based on actual learning gaps.</li><li>Use active recall, worked examples and practice questions.</li><li>Review progress weekly and adjust the plan.</li><li>Protect sleep, recreation and emotional wellbeing.</li></ul></section><section class="card wide"><h3>Weekly study timetable</h3>${state.timetable.length?`<div class="table-wrap"><table><thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Task</th><th></th></tr></thead><tbody>${state.timetable.map((t,i)=>`<tr><td>${esc(t.day)}</td><td>${esc(t.start)}–${esc(t.end)}</td><td>${esc(t.subject)}</td><td>${esc(t.task)}</td><td><button class="btn small-btn danger" data-delete-time="${i}">Remove</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No study sessions scheduled.</div>`}</section></div>`;
+}
+function reports(){
+ return `${pageHead("reports")}<div class="grid">${card("Programme activity summary",`<div class="metric-value">${pct()}%</div><p>Facilitator-marked programme activities completed. This is an operational measure, not an outcome or clinical score.</p><div class="progress"><span style="width:${pct()}%"></span></div><p>${allTasks()} of ${totalTasks()} checklist activities marked complete.</p>`,"span-4")}
+ ${card("Development planning summary",`<div class="metric-value">${state.goals.length}</div><p>Development goals recorded.</p><p>${state.evidence.length} evidence entries · ${state.reviews.length} follow-up reviews · ${state.journal.length} journal entries.</p>`,"span-4")}
+ ${card("Export programme data",`<p>Export the current demonstration data as a JSON file for local testing. The exported file may contain personal information; store and share it carefully.</p><button class="btn primary" data-action="export">Export JSON backup</button> <button class="btn" onclick="window.print()">Print this view</button>`,"span-4")}
+ ${card("Reporting standards",`<ul class="small"><li>Distinguish baseline from follow-up.</li><li>Report strengths and progress as well as continuing needs.</li><li>Identify information sources and limitations.</li><li>Do not claim causation from simple before-and-after observations.</li><li>Do not circulate confidential counselling information in general programme reports.</li></ul>`,"span-12")}</div>`;
+}
+function resources(){
+ const resources=[["My Story, My Voice, My Future","Guided personal timeline and strengths reflection."],["Peer Influence Map","Explore belonging, pressure, boundaries and positive support."],["Decision Pathway Exercise","Pause, identify options, consider consequences and choose safely."],["Academic Recovery Planner","Map subjects, learning gaps, support and measurable targets."],["Future Blueprint","Connect aspirations to learning, skills and milestones."],["Family Conversation Guide","Structure respectful listening and agreed practical support."],["Letter to My Future Self","Participant-owned reflection and future commitments."]];
+ return `${pageHead("resources")}<div class="grid">${resources.map((r,i)=>card(`<div class="kicker">RESOURCE 0${i+1}</div><h3>${r[0]}</h3><p>${r[1]}</p><button class="btn small-btn" data-resource="${i}">View facilitator prompt</button>`,"span-4")).join("")}</div>`;
+}
+function settings(){
+ return `${pageHead("settings")}<div class="grid">${card("Data and storage",notice("danger","This standalone demonstration stores data in this browser's local storage. It has no secure server, authentication, encryption, multi-device synchronisation, role-based access control, immutable audit trail or clinical-record protections. Do not enter real sensitive counselling, health or safeguarding information.")+`<p>Storage key: <code>${STORAGE_KEY}</code></p><p>Last saved: ${esc(state.lastSaved||"Not yet saved")}</p><div class="actions"><button class="btn primary" data-action="export">Export JSON backup</button><button class="btn danger" data-action="reset">Reset demonstration data</button></div>`,"span-7")}
+ ${card("Programme configuration",`<p><b>Programme:</b> AAMUSH PATHWAYS</p><p><b>Intervention:</b> 2–6 January 2027 (five days)</p><p><b>Participant reference:</b> ${esc(state.participant.reference)}</p><p><b>Version:</b> 1.0 demonstration</p><p><b>Developer:</b> AAMUSH TECHNOLOGIES</p>`,"span-5")}
+ ${card("Responsible use",`<ul class="small"><li>Use only synthetic or non-identifying demonstration information in this version.</li><li>Implement secure hosting, encryption, authentication, role-based access and audit logging before production use.</li><li>Establish consent, assent, retention, access, disclosure and referral policies.</li><li>Obtain professional and legal review of clinical and child safeguarding workflows.</li><li>Do not treat software outputs as diagnosis or clinical advice.</li></ul>`,"span-12")}</div>`;
+}
+function renderPage(id){
+ if(id==="dashboard")return dashboard();
+ if(id==="participant")return participant();
+ if(id==="workflow")return workflow();
+ if(id==="fourday")return fourday();
+ if(id==="plan")return plan();
+ if(id==="journal")return journal();
+ if(id==="evidence")return evidence();
+ if(id==="monitoring")return monitoring();
+ if(id==="timetable")return timetable();
+ if(id==="reports")return reports();
+ if(id==="resources")return resources();
+ if(id==="settings")return settings();
+ if(id==="career")return career();
+ return genericModule(id);
+}
+let current="dashboard";
+function render(){
+ document.getElementById("appContent").innerHTML=renderPage(current)+`<div class="footer-note"><span><b>AAMUSH TECHNOLOGIES</b> · AAMUSH PATHWAYS · Independent programme environment · v1.0</span><span>Demonstration prototype · Not a clinical record system</span></div>`;
+ document.getElementById("breadcrumb").textContent="AAMUSH PATHWAYS / "+(navNames[current]||"WORKSPACE").toUpperCase();
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===current));
+}
+function navigate(id){if(!navNames[id])return;current=id;render();window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("navigation").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)navigate(b.dataset.page)});
+document.getElementById("appContent").addEventListener("click",e=>{
+ const go=e.target.closest("[data-go]");if(go){navigate(go.dataset.go);return}
+ const a=e.target.closest("[data-action]");
+ if(a){
+  if(a.dataset.action==="save-profile-notes"){const t=document.querySelector('[name="profileNotes"]');state.profileNotes=t?t.value:"";save()}
+  if(a.dataset.action==="export")exportData();
+  if(a.dataset.action==="reset"){if(confirm("Reset all locally stored demonstration data for AAMUSH PATHWAYS? This cannot be undone.")){state=defaultState();save();}}
+  if(a.dataset.action==="stage"){state.currentStage=Number(a.dataset.stage);save()}
+ }
+ const del=e.target.closest("[data-delete-goal]");if(del){state.goals.splice(Number(del.dataset.deleteGoal),1);save()}
+ const dt=e.target.closest("[data-delete-time]");if(dt){state.timetable.splice(Number(dt.dataset.deleteTime),1);save()}
+ const rv=e.target.closest("[data-review]");if(rv){const i=Number(rv.dataset.review);const title=["30-day review","60-day review","90-day review"][i];const summary=prompt("Record a brief, non-sensitive review summary:");if(summary!==null){state.reviews.push({title,date:["2027-02-05","2027-03-07","2027-04-06"][i],summary});save()}}
+ const res=e.target.closest("[data-resource]");if(res){const prompts=["Invite the adolescent to describe important events in their own words. Ask what they want adults to understand. End by identifying strengths and sources of support.","Explore what the adolescent values in friendships, specific examples of pressure, freedom to disagree, safety and positive alternatives.","Pause: What is happening? Options: What choices are available? Consequences: What may follow? Decide: What is safest and most consistent with personal values? Support: Who can help?","List each subject, current evidence of learning, priority gaps, a small weekly target, learning resources and review date.","Describe the aspiration, investigate education requirements, identify current subjects and skills, and set one achievable next step.","Agree ground rules: listen without interruption, use specific examples, avoid humiliation, clarify privacy limits and agree practical support.","Invite the participant to write privately about the future they want, the actions they can take and the support they need. Explain who may access the letter."];alert(prompts[Number(res.dataset.resource)])}
+});
+document.getElementById("appContent").addEventListener("change",e=>{
+ const c=e.target;if(c.matches("[data-day][data-task]")){const d=Number(c.dataset.day),t=Number(c.dataset.task);state.checks[d]=state.checks[d]||[];state.checks[d]=c.checked?[...new Set([...state.checks[d],t])]:state.checks[d].filter(x=>x!==t);save()}
+ if(c.matches("[data-goal-status]")){state.goals[Number(c.dataset.goalStatus)].status=c.value;save()}
+});
+document.getElementById("appContent").addEventListener("submit",e=>{
+ e.preventDefault();const f=e.target,fd=new FormData(f),obj=Object.fromEntries(fd.entries());
+ if(f.id==="participantForm"){Object.assign(state.participant,obj);save();return}
+ if(f.id==="goalForm"){state.goals.push({...obj,status:"Not started"});save();return}
+ if(f.id==="journalForm"){state.journal.push(obj);save();return}
+ if(f.id==="evidenceForm"){state.evidence.push(obj);save();return}
+ if(f.id==="timeForm"){state.timetable.push(obj);save();return}
+ if(f.id==="moduleForm"){
+  const id=f.dataset.module;
+  const title=obj.f0||obj.f1||navNames[id]||"Programme entry";
+  const summary=Object.values(obj).filter(Boolean).slice(1,3).join(" · ").slice(0,180);
+  const entry={...obj,title,summary};
+  const key=id==="peer"?"peerNotes":id==="family"?"family":id==="safeguarding"?"safeguarding":id==="counselling"?"sessions":null;
+  if(key)state[key].push(entry);
+  else if(id==="career")state.goals.push({goal:"Career pathway: "+(obj.f0||"Explore career interest"),domain:"Career pathway",due:obj.date||"",actions:obj.f2||obj.f3||"",status:"In progress"});
+  else state.evidence.push({date:obj.date||"",domain:navNames[id]||id,source:"Facilitator record",evidence:summary});
+  save();return;
+ }
+});
+function exportData(){
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="AAMUSH-PATHWAYS-demonstration-backup.json";a.click();URL.revokeObjectURL(url);
+}
+render();
+})();
 </script>
 </body>
 </html>
